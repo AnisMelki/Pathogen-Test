@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-03T19:32:58.730488",
+    "model_path": "pathogen_catboost.joblib",
+    "threshold": 0.555
+  },
+  "confusion_matrix": {
+    "matrix": [
+      [
+        207,
+        24
+      ],
+      [
+        8,
+        81
+      ]
+    ],
+    "description": "[[TN, FP], [FN, TP]] format",
+    "true_negatives": 207,
+    "false_positives": 24,
+    "false_negatives": 8,
+    "true_positives": 81
+  },
+  "classification_report": {
+    "0": {
+      "precision": 0.9627906976744186,
+      "recall": 0.8961038961038961,
+      "f1-score": 0.9282511210762332,
+      "support": 231.0
+    },
+    "1": {
+      "precision": 0.7714285714285715,
+      "recall": 0.9101123595505618,
+      "f1-score": 0.8350515463917526,
+      "support": 89.0
+    },
+    "accuracy": 0.9,
+    "macro avg": {
+      "precision": 0.867109634551495,
+      "recall": 0.9031081278272289,
+      "f1-score": 0.8816513337339928,
+      "support": 320.0
+    },
+    "weighted avg": {
+      "precision": 0.9095681063122922,
+      "recall": 0.9,
+      "f1-score": 0.9023299893671121,
+      "support": 320.0
+    }
+  },
+  "summary_metrics": {
+    "accuracy": 0.9,
+    "macro_avg_precision": 0.867109634551495,
+    "macro_avg_recall": 0.9031081278272289,
+    "macro_avg_f1_score": 0.8816513337339928,
+    "weighted_avg_precision": 0.9095681063122922,
+    "weighted_avg_recall": 0.9,
+    "weighted_avg_f1_score": 0.9023299893671121
+  }
+}

@@ -46,7 +46,7 @@ class PathogenTest:
             "not_done": np.nan,
             "altered_coloring": 1,
         }
-        data.replace(global_mappings, inplace=True)
+        data = data.replace(global_mappings)
 
         # Column-specific mappings (only if columns exist)
         if "Urine - Crystals" in data.columns:
@@ -60,27 +60,27 @@ class PathogenTest:
             )
 
         if "Urine - Aspect" in data.columns:
-            data = data.copy()
             data["Urine - Aspect"] = data["Urine - Aspect"].replace(
                 {"clear": 0, "lightly_cloudy": 1, "cloudy": 2}
             )
 
         if "Urine - Hemoglobin" in data.columns:
-            data = data.copy()
             data["Urine - Hemoglobin"] = data["Urine - Hemoglobin"].replace(
                 {"present": 1}
             )
 
         if "Urine - Color" in data.columns:
-            data = data.copy()
             data["Urine - Color"] = data["Urine - Color"].replace(
                 {"yellow": 0, "light_yellow": 2, "citrus_yellow": 3}
             )
 
         if "Urine - pH" in data.columns:
-            data = data.copy()
             data["Urine - pH"] = data["Urine - pH"].replace({"Não Realizado": np.nan})
 
+        # Filter out rows with excessive missing values for negative cases
+        data = data[
+            ~((data.isna().sum(axis=1) > 90) & (data["Pathogen_Test_Result"] == 0))
+        ]
         return data
 
     def fit_model(self, data_processed: pd.DataFrame):
@@ -106,16 +106,14 @@ class PathogenTest:
         joblib.dump(self.model, self.model_path)
         return y_pred, y_test
 
-    def evaluate_model(
-        self, y_test, y_pred, output_path: str = "model_evaluation.json"
-    ):
+    def evaluate_model(self, y_test, y_pred, output_path: str = None):
         """
-        Evaluate the model and save results to a documented JSON file.
+        Evaluate the model and save results to a documented JSON file with timestamp.
 
         Args:
             y_test: True labels
             y_pred: Predicted labels
-            output_path: Path to save the evaluation results
+            output_path: Path to save the evaluation results. If None, generates filename with timestamp
 
         Returns:
             tuple: (report dict, confusion matrix, results filepath)
@@ -123,6 +121,11 @@ class PathogenTest:
         # Generate metrics
         report = classification_report(y_test, y_pred, output_dict=True)
         cm = confusion_matrix(y_test, y_pred)
+
+        # Generate filename with timestamp if not provided
+        if output_path is None:
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            output_path = f"model_evaluation_{timestamp}.json"
 
         # Create comprehensive evaluation results
         evaluation_results = {
