@@ -1,24 +1,14 @@
-import pandas as pd
-from sklearn.model_selection import (
-    train_test_split,
-    StratifiedKFold,
-    cross_val_score,
-    GridSearchCV,
-)
-from catboost import CatBoostClassifier
-from sklearn.metrics import (
-    classification_report,
-    confusion_matrix,
-    make_scorer,
-    recall_score,
-)
-import numpy as np
-from Model_feature import MODEL_PARAMS, FEATURES_IMPORTANCE, THRESHOLD
-from typing import Optional
-import os
-import joblib
 import json
+import os
 from datetime import datetime
+
+import joblib
+import numpy as np
+import pandas as pd
+from catboost import CatBoostClassifier
+from Model_feature import FEATURES_IMPORTANCE, MODEL_PARAMS, THRESHOLD
+from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.model_selection import train_test_split
 
 
 class PathogenTest:
@@ -65,9 +55,7 @@ class PathogenTest:
             )
 
         if "Urine - Hemoglobin" in data.columns:
-            data["Urine - Hemoglobin"] = data["Urine - Hemoglobin"].replace(
-                {"present": 1}
-            )
+            data["Urine - Hemoglobin"] = data["Urine - Hemoglobin"].replace({"present": 1})
 
         if "Urine - Color" in data.columns:
             data["Urine - Color"] = data["Urine - Color"].replace(
@@ -78,9 +66,10 @@ class PathogenTest:
             data["Urine - pH"] = data["Urine - pH"].replace({"Não Realizado": np.nan})
 
         # Filter out rows with excessive missing values for negative cases
-        data = data[
-            ~((data.isna().sum(axis=1) > 90) & (data["Pathogen_Test_Result"] == 0))
-        ]
+        # (only if target column exists)
+        if "Pathogen_Test_Result" in data.columns:
+            mask = (data.isna().sum(axis=1) > 90) & (data["Pathogen_Test_Result"] == 0)
+            data = data[~mask]
         return data
 
     def fit_model(self, data_processed: pd.DataFrame):
@@ -113,7 +102,8 @@ class PathogenTest:
         Args:
             y_test: True labels
             y_pred: Predicted labels
-            output_path: Path to save the evaluation results. If None, generates filename with timestamp
+            output_path: Path to save the evaluation results. If None, generates filename
+                with timestamp
 
         Returns:
             tuple: (report dict, confusion matrix, results filepath)
@@ -175,10 +165,7 @@ class PathogenTest:
         if missing_features:
             raise ValueError(f"Missing features: {missing_features}")
 
-        # Handle missing values
-        X_pred = X_new_processed[FEATURES_IMPORTANCE].fillna(
-            X_new_processed[FEATURES_IMPORTANCE].mean()
-        )
+        X_pred = X_new_processed[FEATURES_IMPORTANCE]
 
         predictions = self.model.predict_proba(X_pred)[:, 1]
         y_pred = (predictions > THRESHOLD).astype(int)
