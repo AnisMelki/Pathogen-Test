@@ -1,0 +1,60 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-03T18:39:37.251909",
+    "model_path": "pathogen_catboost.joblib",
+    "threshold": 0.552
+  },
+  "confusion_matrix": {
+    "matrix": [
+      [
+        3,
+        1
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "description": "[[TN, FP], [FN, TP]] format",
+    "true_negatives": 3,
+    "false_positives": 1,
+    "false_negatives": 1,
+    "true_positives": 3
+  },
+  "classification_report": {
+    "0": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 4.0
+    },
+    "1": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 4.0
+    },
+    "accuracy": 0.75,
+    "macro avg": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 8.0
+    },
+    "weighted avg": {
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
+      "support": 8.0
+    }
+  },
+  "summary_metrics": {
+    "accuracy": 0.75,
+    "macro_avg_precision": 0.75,
+    "macro_avg_recall": 0.75,
+    "macro_avg_f1_score": 0.75,
+    "weighted_avg_precision": 0.75,
+    "weighted_avg_recall": 0.75,
+    "weighted_avg_f1_score": 0.75
+  }
+}

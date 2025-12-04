@@ -42,6 +42,7 @@ def main():
         data_processed = pt.preprocessing(df)
         print(f"✓ Preprocessing completed")
         print(f"  Processed shape: {data_processed.shape}")
+    
 
         # Step 3: Train model
         print("\n[Step 3] Training CatBoost model...")
